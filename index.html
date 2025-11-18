@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keerthana | Business Website Developer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: #e5e7eb;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(16px);
+      background: rgba(15, 23, 42, 0.9);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.8rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      font-size: 1.1rem;
+    }
+
+    .logo span {
+      color: #38bdf8;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      font-size: 0.9rem;
+    }
+
+    nav li a {
+      opacity: 0.8;
+    }
+
+    nav li a:hover {
+      opacity: 1;
+      color: #38bdf8;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 0.6rem 1.3rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #0b1120;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+      gap: 2.5rem;
+      align-items: center;
+      padding: 3rem 0 2rem;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      margin-bottom: 1rem;
+      color: #cbd5f5;
+    }
+
+    .hero-tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .hero h1 {
+      font-size: 2.3rem;
+      line-height: 1.2;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero h1 span {
+      color: #38bdf8;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: #cbd5f5;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-info {
+      font-size: 0.85rem;
+      color: #9ca3af;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .btn-outline {
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      font-size: 0.85rem;
+      background: transparent;
+      cursor: pointer;
+      color: #e5e7eb;
+    }
+
+    .hero-right {
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.24), transparent 60%),
+                  radial-gradient(circle at bottom right, rgba(129, 140, 248, 0.24), transparent 60%);
+      border-radius: 1.5rem;
+      padding: 1.4rem;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: 0 25px 80px rgba(15, 23, 42, 0.9);
+    }
+
+    .hero-card-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #9ca3af;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1.5fr;
+      gap: 0.9rem;
+      font-size: 0.8rem;
+    }
+
+    .mini-card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 0.9rem;
+      padding: 0.8rem;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+    }
+
+    .mini-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+      margin-bottom: 0.25rem;
+    }
+
+    .mini-value {
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    /* Sections */
+    section {
+      margin-top: 2.5rem;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      margin-bottom: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 1rem;
+      padding: 1rem;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 0.9rem;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+      color: #e5e7eb;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .pill {
+      font-size: 0.7rem;
+      border-radius: 999px;
+      padding: 0.15rem 0.6rem;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      color: #cbd5f5;
+    }
+
+    /* Skills */
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-tag {
+      font-size: 0.8rem;
+      border-radius: 999px;
+      padding: 0.3rem 0.8rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+    }
+
+    /* Contact */
+    .contact-card {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 1.5rem;
+      margin-top: 1rem;
+      padding: 1.2rem 1.2rem 1.4rem;
+      border-radius: 1.2rem;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(15, 23, 42, 0.98));
+    }
+
+    .contact-item {
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+    }
+
+    footer {
+      padding: 1.8rem 0 0.5rem;
+      font-size: 0.8rem;
+      color: #6b7280;
+      text-align: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 850px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-right {
+        order: -1;
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      nav ul {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">KEERTHANA <span>WEB DEV</span></div>
+      <nav>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#ideas">Business Ideas</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a href="#contact" class="btn-primary">Hire Me</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-left">
+        <div class="hero-tag">
+          <div class="hero-tag-dot"></div>
+          Available for freelance projects
+        </div>
+
+        <h1>
+          I build <span>modern websites</span><br />
+          for growing businesses.
+        </h1>
+
+        <p class="hero-subtitle">
+          Hi, I’m <strong>Keerthana</strong> from Hyderabad, India – a B.Tech (CSD) student and
+          web developer. I create clean, responsive websites for small businesses, real estate,
+          hospitals, and startups.
+        </p>
+
+        <p class="hero-info">
+          ✔ Basic Python & JavaScript  ✔ HTML & CSS<br />
+          ✔ Business-focused designs  ✔ Student-friendly pricing
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">Let’s Work Together</a>
+          <a href="#ideas" class="btn-outline">View Business Ideas</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-card-title">Business Website Highlights</div>
+        <div class="hero-grid">
+          <div class="mini-card">
+            <div class="mini-label">Real Estate Website</div>
+            <div class="mini-value">Property buying & selling portal with property cards, images and contact forms.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-label">Hospital / Clinic</div>
+            <div class="mini-value">Patient details, doctor list, appointment booking & basic reports.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-label">Small Business</div>
+            <div class="mini-value">Landing pages for shops, salons, tuition, and startups.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-label">Tech Stack</div>
+            <div class="mini-value">HTML • CSS • JavaScript • Basic Python (logic & APIs).</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <h2 class="section-title">Services I Can Build For You</h2>
+      <p class="section-subtitle">
+        These are practical website types that can help a business look professional and get more customers.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Real Estate / Property Website</h3>
+          <p>
+            A website where owners or agents can list properties with photos, price, location and contact information.
+            Perfect for buying & selling homes, flats, or land.
+          </p>
+          <div class="pill-row">
+            <span class="pill">Property Listings</span>
+            <span class="pill">Search Filter</span>
+            <span class="pill">Contact Form</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>2. Hospital / Clinic Patient Portal</h3>
+          <p>
+            A simple system to store patient details, visit history, surgeries, and assigned doctors. Great for clinics,
+            diagnostics centers and small hospitals.
+          </p>
+          <div class="pill-row">
+            <span class="pill">Patient Records</span>
+            <span class="pill">Doctor Profiles</span>
+            <span class="pill">Appointment Slots</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>3. Business / Startup Landing Page</h3>
+          <p>
+            A modern one-page site that explains what the business does, shows services, testimonials, and a WhatsApp or email contact button.
+          </p>
+          <div class="pill-row">
+            <span class="pill">Hero Section</span>
+            <span class="pill">Services</span>
+            <span class="pill">Call to Action</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Business Ideas -->
+    <section id="ideas">
+      <h2 class="section-title">Business Website Ideas</h2>
+      <p class="section-subtitle">
+        Here are some ideas you (or your clients on Fiverr) can turn into real projects and earn from.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Online Coaching / Tuition Site</h3>
+          <p>
+            Show subjects, timings, fees, and contact information. Add a timetable and student reviews.
+          </p>
+          <div class="pill-row">
+            <span class="pill">Courses</span>
+            <span class="pill">Class Schedule</span>
+            <span class="pill">Contact</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Local Shop / Salon Website</h3>
+          <p>
+            Perfect for salons, boutiques, repair shops, or bakeries. Display services, prices, photos, and a map.
+          </p>
+          <div class="pill-row">
+            <span class="pill">Photo Gallery</span>
+            <span class="pill">Price List</span>
+            <span class="pill">Location Map</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Portfolio for Students & Freelancers</h3>
+          <p>
+            A personal site to show projects, skills and contact links. Great for internships and Fiverr clients.
+          </p>
+          <div class="pill-row">
+            <span class="pill">Projects</span>
+            <span class="pill">Skills</span>
+            <span class="pill">Contact</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2 class="section-title">My Skills</h2>
+      <p class="section-subtitle">
+        These are the skills I use to build business websites and simple web applications.
+      </p>
+
+      <div class="skills-list">
+        <span class="skill-tag">HTML</span>
+        <span class="skill-tag">CSS</span>
+        <span class="skill-tag">JavaScript (Basic)</span>
+        <span class="skill-tag">Basic Python</span>
+        <span class="skill-tag">Responsive Design</span>
+        <span class="skill-tag">Landing Pages</span>
+        <span class="skill-tag">Business Websites</span>
+        <span class="skill-tag">Real Estate UI</span>
+        <span class="skill-tag">Hospital / Patient UI</span>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2 class="section-title">Contact & Hire Me</h2>
+      <p class="section-subtitle">
+        Interested in working with me? Use these details to connect for projects, internships or freelance work.
+      </p>
+
+      <div class="contact-card">
+        <div>
+          <p class="contact-item">
+            <span class="contact-label">Name</span><br />
+            NANDARAM KEERTHANA
+          </p>
+          <p class="contact-item">
+            <span class="contact-label">Location</span><br />
+            Hyderabad, India
+          </p>
+          <p class="contact-item">
+            <span class="contact-label">Education</span><br />
+            B.Tech, 2nd Year – CSD, HITAM College
+          </p>
+        </div>
+
+        <div>
+          <p class="contact-item">
+            <span class="contact-label">Email</span><br />
+            <a href="mailto:keerthinandaram@gmail.com">keerthinandaram@gmail.com</a>
+          </p>
+          <p class="contact-item">
+            <span class="contact-label">Phone</span><br />
+            <a href="tel:+917780310913">+91 77803 10913</a>
+          </p>
+          <p class="contact-item">
+            <span class="contact-label">Portfolio / Fiverr (Add your link here)</span><br />
+            <a href="#" target="_blank">https://your-link-will-come-here.com</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Keerthana — Business Website Developer.
+  </footer>
+
+  <script>
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
